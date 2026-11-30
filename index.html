@@ -143,7 +143,13 @@ const API = "https://api.6degree.uk/public/points-leaderboard?limit=10";
 const tbody = document.getElementById("rows");
 
 function tierClass(tier) {
-  return tier ? `tier ${tier}` : "tier";
+  return tier ? "tier " + tier : "tier";
+}
+
+function escapeHtml(s) {
+  const div = document.createElement("div");
+  div.textContent = String(s);
+  return div.innerHTML;
 }
 
 function render(rows) {
@@ -151,23 +157,11 @@ function render(rows) {
     tbody.innerHTML = '<tr><td colspan="3" class="status">No points yet.</td></tr>';
     return;
   }
-  tbody.innerHTML = rows.map(r => `
-    <tr>
-      <td>${r.rank}</td>
-      <td class="name">${escapeHtml(r.name)}${r.tier ? `<span class="${tierClass(r.tier)}">${escapeHtml(r.tier)}</span>` : ""}</td>
-      <td>${Number(r.points).toLocaleString()}</td>
-    </tr>
-  `).join("");
-}
-
-function escapeHtml(s) {
-  return String(s).replace(/[&<>"']/g, c => ({
-    "&": "&",
-    "<": "<",
-    ">": ">",
-    '"': """,
-    "'": "&#39;"
-  })[c]);
+  tbody.innerHTML = rows.map(function(r) {
+    const name = escapeHtml(r.name);
+    const tier = r.tier ? '<span class="' + tierClass(r.tier) + '">' + escapeHtml(r.tier) + '</span>' : '';
+    return '<tr><td>' + r.rank + '</td><td class="name">' + name + tier + '</td><td>' + Number(r.points).toLocaleString() + '</td></tr>';
+  }).join("");
 }
 
 async function load() {
