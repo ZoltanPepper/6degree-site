@@ -111,6 +111,34 @@ tr:last-child td { border-bottom: none; }
   font-size: 0.85rem;
   padding: 8px 6px 4px;
 }
+.drops {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.drops li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 7px 2px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.92rem;
+  gap: 8px;
+}
+.drops li:last-child { border-bottom: none; }
+.drop-type {
+  font-size: 0.7rem;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #2a2e36;
+  color: var(--muted);
+  margin-right: 6px;
+  white-space: nowrap;
+}
+.drop-type.Loot { background: #16301a; color: #81c995; }
+.drop-type.CA { background: #3d2f0a; color: #e8b86d; }
+.drop-summary { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.drop-value { color: var(--muted); font-size: 0.8rem; white-space: nowrap; }
 footer {
   margin-top: 32px;
   color: var(--muted);
@@ -136,11 +164,20 @@ footer {
     </table>
   </div>
 
+  <div class="board">
+    <h2>Recent Drops & Achievements</h2>
+    <ul class="drops" id="drops">
+      <li class="status">Loading…</li>
+    </ul>
+  </div>
+
   <footer>Points from tenure, events and boss KC · 29 Oct 2026 onward</footer>
 </main>
 <script>
-const API = "https://api.6degree.uk/public/points-leaderboard?limit=10";
+const LEADERBOARD_API = "https://api.6degree.uk/public/points-leaderboard?limit=10";
+const DROPS_API = "https://api.6degree.uk/public/recent-drops?limit=5";
 const tbody = document.getElementById("rows");
+const dropsEl = document.getElementById("drops");
 
 function tierClass(tier) {
   return tier ? "tier " + tier : "tier";
@@ -152,7 +189,15 @@ function escapeHtml(s) {
   return div.innerHTML;
 }
 
-function render(rows) {
+function formatGp(v) {
+  v = Number(v) || 0;
+  if (v < 1000) return v.toLocaleString() + " gp";
+  if (v < 1000000) return (v / 1000).toFixed(1).replace(/\.0$/, "") + "K gp";
+  if (v < 1000000000) return (v / 1000000).toFixed(2).replace(/\.0+$/, "").replace(/\.$/, "") + "M gp";
+  return (v / 1000000000).toFixed(2).replace(/\.0+$/, "").replace(/\.$/, "") + "B gp";
+}
+
+function renderLeaderboard(rows) {
   if (!rows || !rows.length) {
     tbody.innerHTML = '<tr><td colspan="3" class="status">No points yet.</td></tr>';
     return;
@@ -164,18 +209,43 @@ function render(rows) {
   }).join("");
 }
 
-async function load() {
+function renderDrops(rows) {
+  if (!rows || !rows.length) {
+    dropsEl.innerHTML = '<li class="status">No recent drops yet.</li>';
+    return;
+  }
+  dropsEl.innerHTML = rows.map(function(d) {
+    const type = escapeHtml(d.type || "");
+    const summary = escapeHtml(d.summary || "");
+    const value = d.value_gp > 0 ? formatGp(d.value_gp) : "";
+    return '<li><span class="drop-type ' + type + '">' + type + '</span><span class="drop-summary">' + escapeHtml(d.rsn) + ' — ' + summary + '</span>' + (value ? '<span class="drop-value">' + value + '</span>' : '') + '</li>';
+  }).join("");
+}
+
+async function loadLeaderboard() {
   try {
-    const res = await fetch(API);
+    const res = await fetch(LEADERBOARD_API);
     if (!res.ok) throw new Error(res.status);
     const data = await res.json();
-    render(data.leaderboard || []);
+    renderLeaderboard(data.leaderboard || []);
   } catch (e) {
     tbody.innerHTML = '<tr><td colspan="3" class="status">Leaderboard unavailable.</td></tr>';
   }
 }
 
-load();
+async function loadDrops() {
+  try {
+    const res = await fetch(DROPS_API);
+    if (!res.ok) throw new Error(res.status);
+    const data = await res.json();
+    renderDrops(data.drops || []);
+  } catch (e) {
+    dropsEl.innerHTML = '<li class="status">Drops unavailable.</li>';
+  }
+}
+
+loadLeaderboard();
+loadDrops();
 </script>
 </body>
 </html>
