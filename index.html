@@ -31,7 +31,7 @@ canvas#geo {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.22;
+  opacity: 0.55;
 }
 .wrap {
   position: relative;
@@ -340,8 +340,8 @@ loadDrops();
       const r = 80 + i * 70 + Math.sin(t + i) * 8;
       ctx.beginPath();
       ctx.arc(cx, cy, r, 0, Math.PI * 2);
-      ctx.strokeStyle = 'rgba(232,184,109,' + (0.12 - i * 0.015) + ')';
-      ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(232,184,109,' + (0.35 - i * 0.04) + ')';
+      ctx.lineWidth = 1.4;
       ctx.stroke();
     }
 
@@ -353,12 +353,12 @@ loadDrops();
       ctx.beginPath();
       ctx.moveTo(cx, cy);
       ctx.lineTo(cx + Math.cos(a) * len, cy + Math.sin(a) * len);
-      ctx.strokeStyle = 'rgba(232,184,109,0.06)';
-      ctx.lineWidth = 0.8;
+      ctx.strokeStyle = 'rgba(232,184,109,0.18)';
+      ctx.lineWidth = 1;
       ctx.stroke();
     }
 
-    // Inner triangle / eye suggestion
+    // Inner triangle
     const tri = 140;
     ctx.beginPath();
     for (let i = 0; i < 3; i++) {
@@ -368,8 +368,8 @@ loadDrops();
       if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
     }
     ctx.closePath();
-    ctx.strokeStyle = 'rgba(232,184,109,0.1)';
-    ctx.lineWidth = 1.2;
+    ctx.strokeStyle = 'rgba(232,184,109,0.28)';
+    ctx.lineWidth = 1.6;
     ctx.stroke();
 
     requestAnimationFrame(draw);
