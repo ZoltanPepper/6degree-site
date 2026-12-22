@@ -28,7 +28,7 @@ body {
 }
 main {
   width: 100%;
-  max-width: 520px;
+  max-width: 640px;
   text-align: center;
 }
 h1 {
@@ -111,38 +111,55 @@ tr:last-child td { border-bottom: none; }
   font-size: 0.85rem;
   padding: 8px 6px 4px;
 }
-.drops {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.drops li {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  padding: 7px 2px;
-  border-bottom: 1px solid var(--border);
-  font-size: 0.92rem;
+.loot-col { color: var(--muted); font-size: 0.85rem; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
   gap: 8px;
 }
-.drops li:last-child { border-bottom: none; }
-.drop-type {
-  font-size: 0.7rem;
-  padding: 1px 6px;
-  border-radius: 4px;
-  background: #2a2e36;
-  color: var(--muted);
-  margin-right: 6px;
-  white-space: nowrap;
+.tile {
+  background: #12141a;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  aspect-ratio: 1;
+  position: relative;
 }
-.drop-type.Loot { background: #16301a; color: #81c995; }
-.drop-type.CA { background: #3d2f0a; color: #e8b86d; }
-.drop-summary { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.drop-value { color: var(--muted); font-size: 0.8rem; white-space: nowrap; }
+.tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.tile .meta {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  background: linear-gradient(transparent, rgba(0,0,0,0.85));
+  padding: 18px 6px 6px;
+  font-size: 0.68rem;
+  line-height: 1.2;
+  color: #fff;
+}
+.tile .meta .who { font-weight: 600; }
+.tile .meta .rarity { color: var(--accent); }
+.tile .placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-align: center;
+  padding: 6px;
+}
 footer {
   margin-top: 32px;
   color: var(--muted);
   font-size: 0.8rem;
+}
+@media (max-width: 520px) {
+  .grid { grid-template-columns: repeat(3, 1fr); }
+  main { max-width: 100%; }
 }
 </style>
 </head>
@@ -156,26 +173,26 @@ footer {
     <h2>Clan Points</h2>
     <table>
       <thead>
-        <tr><th>#</th><th>Name</th><th>Points</th></tr>
+        <tr><th>#</th><th>Name</th><th>Points</th><th>Loot</th></tr>
       </thead>
       <tbody id="rows">
-        <tr><td colspan="3" class="status">Loading…</td></tr>
+        <tr><td colspan="4" class="status">Loading…</td></tr>
       </tbody>
     </table>
   </div>
 
   <div class="board">
     <h2>Recent Drops & Achievements</h2>
-    <ul class="drops" id="drops">
-      <li class="status">Loading…</li>
-    </ul>
+    <div class="grid" id="drops">
+      <div class="status" style="grid-column: 1 / -1;">Loading…</div>
+    </div>
   </div>
 
-  <footer>Points from tenure, events and boss KC · 29 Oct 2026 onward</footer>
+  <footer>Points from tenure, events and boss KC · Loot is all-time from captured drops · 29 Oct 2026 onward</footer>
 </main>
 <script>
 const LEADERBOARD_API = "https://api.6degree.uk/public/points-leaderboard?limit=10";
-const DROPS_API = "https://api.6degree.uk/public/recent-drops?limit=5";
+const DROPS_API = "https://api.6degree.uk/public/recent-drops?limit=10";
 const tbody = document.getElementById("rows");
 const dropsEl = document.getElementById("drops");
 
@@ -192,33 +209,40 @@ function escapeHtml(s) {
 function formatGp(v) {
   v = Number(v) || 0;
   if (v < 1000) return v.toLocaleString() + " gp";
-  if (v < 1000000) return (v / 1000).toFixed(1).replace(/\.0$/, "") + "K gp";
-  if (v < 1000000000) return (v / 1000000).toFixed(2).replace(/\.0+$/, "").replace(/\.$/, "") + "M gp";
-  return (v / 1000000000).toFixed(2).replace(/\.0+$/, "").replace(/\.$/, "") + "B gp";
+  if (v < 1000000) return (v / 1000).toFixed(1).replace(/\.0$/, "") + "K";
+  if (v < 1000000000) return (v / 1000000).toFixed(2).replace(/\.0+$/, "").replace(/\.$/, "") + "M";
+  return (v / 1000000000).toFixed(2).replace(/\.0+$/, "").replace(/\.$/, "") + "B";
 }
 
 function renderLeaderboard(rows) {
   if (!rows || !rows.length) {
-    tbody.innerHTML = '<tr><td colspan="3" class="status">No points yet.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="4" class="status">No points yet.</td></tr>';
     return;
   }
   tbody.innerHTML = rows.map(function(r) {
     const name = escapeHtml(r.name);
     const tier = r.tier ? '<span class="' + tierClass(r.tier) + '">' + escapeHtml(r.tier) + '</span>' : '';
-    return '<tr><td>' + r.rank + '</td><td class="name">' + name + tier + '</td><td>' + Number(r.points).toLocaleString() + '</td></tr>';
+    const loot = r.loot_gp > 0 ? formatGp(r.loot_gp) : '—';
+    return '<tr><td>' + r.rank + '</td><td class="name">' + name + tier + '</td><td>' + Number(r.points).toLocaleString() + '</td><td class="loot-col">' + loot + '</td></tr>';
   }).join("");
 }
 
 function renderDrops(rows) {
   if (!rows || !rows.length) {
-    dropsEl.innerHTML = '<li class="status">No recent drops yet.</li>';
+    dropsEl.innerHTML = '<div class="status" style="grid-column: 1 / -1;">No recent drops yet.</div>';
     return;
   }
   dropsEl.innerHTML = rows.map(function(d) {
     const type = escapeHtml(d.type || "");
     const summary = escapeHtml(d.summary || "");
+    const rsn = escapeHtml(d.rsn || "");
+    const rarity = d.rarity ? escapeHtml(d.rarity) : "";
     const value = d.value_gp > 0 ? formatGp(d.value_gp) : "";
-    return '<li><span class="drop-type ' + type + '">' + type + '</span><span class="drop-summary">' + escapeHtml(d.rsn) + ' — ' + summary + '</span>' + (value ? '<span class="drop-value">' + value + '</span>' : '') + '</li>';
+    const img = d.screenshot
+      ? '<img src="' + escapeHtml(d.screenshot) + '" alt="">'
+      : '<div class="placeholder">' + type + '</div>';
+    const meta = '<div class="meta"><div class="who">' + rsn + '</div><div>' + summary + (value ? ' · ' + value : '') + '</div>' + (rarity ? '<div class="rarity">' + rarity + '</div>' : '') + '</div>';
+    return '<div class="tile">' + img + meta + '</div>';
   }).join("");
 }
 
@@ -229,7 +253,7 @@ async function loadLeaderboard() {
     const data = await res.json();
     renderLeaderboard(data.leaderboard || []);
   } catch (e) {
-    tbody.innerHTML = '<tr><td colspan="3" class="status">Leaderboard unavailable.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="4" class="status">Leaderboard unavailable.</td></tr>';
   }
 }
 
@@ -240,7 +264,7 @@ async function loadDrops() {
     const data = await res.json();
     renderDrops(data.drops || []);
   } catch (e) {
-    dropsEl.innerHTML = '<li class="status">Drops unavailable.</li>';
+    dropsEl.innerHTML = '<div class="status" style="grid-column: 1 / -1;">Drops unavailable.</div>';
   }
 }
 
