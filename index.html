@@ -6,14 +6,17 @@
 <title>Sixth Degree</title>
 <style>
 :root {
-  --bg: #0f1115;
-  --card: #181b22;
+  --bg: #0a0c10;
+  --card: #14171e;
+  --card-border: #2a2e38;
   --text: #e8eaed;
-  --muted: #9aa0a6;
+  --muted: #8b929a;
   --accent: #e8b86d;
-  --border: #2a2e36;
+  --accent-dim: rgba(232, 184, 109, 0.15);
+  --glow: rgba(232, 184, 109, 0.35);
 }
 * { box-sizing: border-box; }
+html, body { height: 100%; }
 body {
   margin: 0;
   background: var(--bg);
@@ -21,57 +24,80 @@ body {
   font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
   line-height: 1.5;
   min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
+  overflow-x: hidden;
 }
-main {
-  width: 100%;
-  max-width: 640px;
+canvas#geo {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.22;
+}
+.wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 48px 20px 64px;
   text-align: center;
 }
+.logo {
+  width: 180px;
+  height: auto;
+  margin: 0 auto 8px;
+  filter: drop-shadow(0 0 24px var(--glow));
+  display: block;
+}
 h1 {
-  font-size: 2.4rem;
-  font-weight: 600;
-  margin: 0 0 8px;
-  letter-spacing: -0.02em;
+  font-size: 2.6rem;
+  font-weight: 700;
+  margin: 0 0 6px;
+  letter-spacing: -0.03em;
+  background: linear-gradient(180deg, #fff 0%, #c9cdd4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 .tagline {
   color: var(--muted);
   margin: 0 0 28px;
   font-size: 1.05rem;
+  letter-spacing: 0.02em;
 }
 .invite {
   display: inline-block;
   background: var(--accent);
   color: #1a1408;
   text-decoration: none;
-  font-weight: 600;
-  padding: 12px 28px;
-  border-radius: 8px;
+  font-weight: 700;
+  padding: 14px 36px;
+  border-radius: 999px;
   font-size: 1.05rem;
-  transition: transform 0.1s ease, filter 0.1s ease;
+  letter-spacing: 0.02em;
+  box-shadow: 0 0 0 1px rgba(232, 184, 109, 0.4), 0 8px 32px rgba(232, 184, 109, 0.25);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 .invite:hover {
-  transform: translateY(-1px);
-  filter: brightness(1.05);
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 1px rgba(232, 184, 109, 0.6), 0 12px 40px rgba(232, 184, 109, 0.35);
 }
 .board {
-  margin-top: 40px;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 20px 18px 12px;
+  margin-top: 36px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, transparent 40%), var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 22px 20px 14px;
   text-align: left;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+  backdrop-filter: blur(8px);
 }
 .board h2 {
-  margin: 0 0 14px;
-  font-size: 0.95rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  margin: 0 0 16px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--accent);
 }
 table {
   width: 100%;
@@ -79,51 +105,57 @@ table {
   font-size: 0.95rem;
 }
 th, td {
-  padding: 8px 6px;
-  border-bottom: 1px solid var(--border);
+  padding: 10px 8px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
 }
 th {
   color: var(--muted);
-  font-weight: 500;
-  font-size: 0.8rem;
+  font-weight: 600;
+  font-size: 0.72rem;
   text-transform: uppercase;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.08em;
 }
-td:first-child, th:first-child { width: 36px; text-align: right; color: var(--muted); }
+td:first-child, th:first-child { width: 40px; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
 td:last-child, th:last-child { text-align: right; }
 tr:last-child td { border-bottom: none; }
-.name { font-weight: 500; }
+.name { font-weight: 600; }
 .tier {
   display: inline-block;
-  font-size: 0.7rem;
-  padding: 1px 6px;
-  border-radius: 4px;
-  margin-left: 6px;
-  background: #2a2e36;
+  font-size: 0.65rem;
+  padding: 2px 7px;
+  border-radius: 999px;
+  margin-left: 8px;
+  background: rgba(255,255,255,0.08);
   color: var(--muted);
   vertical-align: 1px;
+  letter-spacing: 0.04em;
 }
-.tier.Veteran { background: #3d2f0a; color: #e8b86d; }
-.tier.Regular { background: #1a2740; color: #8ab4f8; }
-.tier.Active { background: #16301a; color: #81c995; }
+.tier.Veteran { background: rgba(232, 184, 109, 0.2); color: var(--accent); }
+.tier.Regular { background: rgba(138, 180, 248, 0.15); color: #8ab4f8; }
+.tier.Active { background: rgba(129, 201, 149, 0.15); color: #81c995; }
 .status {
   color: var(--muted);
   font-size: 0.85rem;
-  padding: 8px 6px 4px;
+  padding: 10px 8px 6px;
 }
-.loot-col { color: var(--muted); font-size: 0.85rem; }
+.loot-col { color: var(--accent); font-variant-numeric: tabular-nums; font-size: 0.9rem; }
 .grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 8px;
+  gap: 10px;
 }
 .tile {
-  background: #12141a;
-  border: 1px solid var(--border);
-  border-radius: 8px;
+  background: #0e1015;
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
   overflow: hidden;
   aspect-ratio: 1;
   position: relative;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.tile:hover {
+  transform: translateY(-2px);
+  border-color: rgba(232, 184, 109, 0.4);
 }
 .tile img {
   width: 100%;
@@ -134,13 +166,13 @@ tr:last-child td { border-bottom: none; }
 .tile .meta {
   position: absolute;
   left: 0; right: 0; bottom: 0;
-  background: linear-gradient(transparent, rgba(0,0,0,0.85));
-  padding: 18px 6px 6px;
+  background: linear-gradient(transparent, rgba(0,0,0,0.9));
+  padding: 22px 8px 8px;
   font-size: 0.68rem;
-  line-height: 1.2;
+  line-height: 1.25;
   color: #fff;
 }
-.tile .meta .who { font-weight: 600; }
+.tile .meta .who { font-weight: 700; }
 .tile .meta .rarity { color: var(--accent); }
 .tile .placeholder {
   display: flex;
@@ -153,18 +185,23 @@ tr:last-child td { border-bottom: none; }
   padding: 6px;
 }
 footer {
-  margin-top: 32px;
+  margin-top: 40px;
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
 }
-@media (max-width: 520px) {
+@media (max-width: 640px) {
   .grid { grid-template-columns: repeat(3, 1fr); }
-  main { max-width: 100%; }
+  .logo { width: 140px; }
+  h1 { font-size: 2.1rem; }
+  .wrap { padding: 32px 16px 48px; }
 }
 </style>
 </head>
 <body>
-<main>
+<canvas id="geo"></canvas>
+<div class="wrap">
+  <img class="logo" src="logo.png" alt="Sixth Degree">
   <h1>Sixth Degree</h1>
   <p class="tagline">UK/EU adult gaming · British OSRS clan</p>
   <a class="invite" href="https://discord.gg/6degree" target="_blank" rel="noopener">Join Discord</a>
@@ -189,7 +226,7 @@ footer {
   </div>
 
   <footer>Points from tenure, events and boss KC · Loot is all-time from captured drops · 29 Oct 2026 onward</footer>
-</main>
+</div>
 <script>
 const LEADERBOARD_API = "https://api.6degree.uk/public/points-leaderboard?limit=10";
 const DROPS_API = "https://api.6degree.uk/public/recent-drops?limit=10";
@@ -270,6 +307,75 @@ async function loadDrops() {
 
 loadLeaderboard();
 loadDrops();
+
+// Geometric background that follows the mouse
+(function() {
+  const c = document.getElementById('geo');
+  const ctx = c.getContext('2d');
+  let w = 0, h = 0, mx = 0.5, my = 0.5, tx = 0.5, ty = 0.5;
+
+  function resize() {
+    w = c.width = window.innerWidth;
+    h = c.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  window.addEventListener('mousemove', function(e) {
+    tx = e.clientX / w;
+    ty = e.clientY / h;
+  });
+
+  function draw() {
+    mx += (tx - mx) * 0.04;
+    my += (ty - my) * 0.04;
+    ctx.clearRect(0, 0, w, h);
+
+    const cx = w * mx;
+    const cy = h * my;
+    const t = Date.now() * 0.0003;
+
+    // Concentric rings
+    for (let i = 1; i <= 6; i++) {
+      const r = 80 + i * 70 + Math.sin(t + i) * 8;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(232,184,109,' + (0.12 - i * 0.015) + ')';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+
+    // Radiating lines
+    const lines = 24;
+    for (let i = 0; i < lines; i++) {
+      const a = (i / lines) * Math.PI * 2 + t * 0.2;
+      const len = 420 + Math.sin(t * 2 + i) * 30;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(cx + Math.cos(a) * len, cy + Math.sin(a) * len);
+      ctx.strokeStyle = 'rgba(232,184,109,0.06)';
+      ctx.lineWidth = 0.8;
+      ctx.stroke();
+    }
+
+    // Inner triangle / eye suggestion
+    const tri = 140;
+    ctx.beginPath();
+    for (let i = 0; i < 3; i++) {
+      const a = (i / 3) * Math.PI * 2 - Math.PI / 2 + t * 0.15;
+      const x = cx + Math.cos(a) * tri;
+      const y = cy + Math.sin(a) * tri;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    ctx.strokeStyle = 'rgba(232,184,109,0.1)';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
 </script>
 </body>
 </html>
