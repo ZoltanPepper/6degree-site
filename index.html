@@ -1,355 +1,550 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sixth Degree</title>
+<meta name="description" content="Sixth Degree, UK/EU adult gaming Discord and British OSRS clan. Banter required.">
+<meta property="og:title" content="Sixth Degree">
+<meta property="og:description" content="UK/EU adult gaming Discord and British OSRS clan. Banter required.">
+<meta property="og:image" content="https://6degree.uk/logo.png">
+<meta name="theme-color" content="#0b0c0b">
+<link rel="icon" href="https://6degree.uk/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&display=swap">
 <style>
 :root {
-  --bg: #0a0c10;
-  --card: #14171e;
-  --card-border: #2a2e38;
-  --text: #e8eaed;
-  --muted: #8b929a;
+  color-scheme: dark;
+  --bg: #0b0c0b;
+  --raised: #191b19;
+  --line: #292c29;
+  --text: #ebe8e1;
+  --dim: #a09f98;
   --accent: #e8b86d;
-  --accent-dim: rgba(232, 184, 109, 0.15);
-  --glow: rgba(232, 184, 109, 0.35);
 }
 * { box-sizing: border-box; }
-html, body { height: 100%; }
+html { scroll-behavior: smooth; }
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-  line-height: 1.5;
-  min-height: 100vh;
-  overflow-x: hidden;
+  font: 16px/1.6 Onest, "Segoe UI", system-ui, sans-serif;
 }
+a { color: inherit; text-underline-offset: 3px; text-decoration-color: #6d6d67; }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+
 canvas#geo {
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.55;
+  opacity: 0.45;
 }
-.wrap {
+
+#page {
   position: relative;
   z-index: 1;
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 48px 20px 64px;
-  text-align: center;
-}
-.logo {
-  width: 180px;
-  height: auto;
-  margin: 0 auto 8px;
-  filter: drop-shadow(0 0 24px var(--glow));
-  display: block;
-}
-h1 {
-  font-size: 2.6rem;
-  font-weight: 700;
-  margin: 0 0 6px;
-  letter-spacing: -0.03em;
-  background: linear-gradient(180deg, #fff 0%, #c9cdd4 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-.tagline {
-  color: var(--muted);
-  margin: 0 0 28px;
-  font-size: 1.05rem;
-  letter-spacing: 0.02em;
-}
-.invite {
-  display: inline-block;
-  background: var(--accent);
-  color: #1a1408;
-  text-decoration: none;
-  font-weight: 700;
-  padding: 14px 36px;
-  border-radius: 999px;
-  font-size: 1.05rem;
-  letter-spacing: 0.02em;
-  box-shadow: 0 0 0 1px rgba(232, 184, 109, 0.4), 0 8px 32px rgba(232, 184, 109, 0.25);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-.invite:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 0 0 1px rgba(232, 184, 109, 0.6), 0 12px 40px rgba(232, 184, 109, 0.35);
-}
-.board {
-  margin-top: 36px;
-  background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, transparent 40%), var(--card);
-  border: 1px solid var(--card-border);
-  border-radius: 16px;
-  padding: 22px 20px 14px;
-  text-align: left;
-  box-shadow: 0 12px 40px rgba(0,0,0,0.35);
-  backdrop-filter: blur(8px);
-}
-.board h2 {
-  margin: 0 0 16px;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.95rem;
-}
-th, td {
-  padding: 10px 8px;
-  border-bottom: 1px solid rgba(255,255,255,0.06);
-}
-th {
-  color: var(--muted);
-  font-weight: 600;
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-td:first-child, th:first-child { width: 40px; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
-td:last-child, th:last-child { text-align: right; }
-tr:last-child td { border-bottom: none; }
-.name { font-weight: 600; }
-.tier {
-  display: inline-block;
-  font-size: 0.65rem;
-  padding: 2px 7px;
-  border-radius: 999px;
-  margin-left: 8px;
-  background: rgba(255,255,255,0.08);
-  color: var(--muted);
-  vertical-align: 1px;
-  letter-spacing: 0.04em;
-}
-.tier.Veteran { background: rgba(232, 184, 109, 0.2); color: var(--accent); }
-.tier.Regular { background: rgba(138, 180, 248, 0.15); color: #8ab4f8; }
-.tier.Active { background: rgba(129, 201, 149, 0.15); color: #81c995; }
-.status {
-  color: var(--muted);
-  font-size: 0.85rem;
-  padding: 10px 8px 6px;
-}
-.loot-col { color: var(--accent); font-variant-numeric: tabular-nums; font-size: 0.9rem; }
-.grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 10px;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 72px;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 48px 32px 40px;
 }
-.tile {
-  background: #0e1015;
-  border: 1px solid var(--card-border);
-  border-radius: 10px;
-  overflow: hidden;
-  aspect-ratio: 1;
-  position: relative;
-  transition: transform 0.15s ease, border-color 0.15s ease;
-}
-.tile:hover {
-  transform: translateY(-2px);
-  border-color: rgba(232, 184, 109, 0.4);
-}
-.tile img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+#side { position: sticky; top: 48px; align-self: start; }
+#logo { display: block; width: 100%; height: auto; filter: drop-shadow(0 0 18px rgba(232,184,109,0.3)); }
+.join {
   display: block;
-}
-.tile .meta {
-  position: absolute;
-  left: 0; right: 0; bottom: 0;
-  background: linear-gradient(transparent, rgba(0,0,0,0.9));
-  padding: 22px 8px 8px;
-  font-size: 0.68rem;
-  line-height: 1.25;
-  color: #fff;
-}
-.tile .meta .who { font-weight: 700; }
-.tile .meta .rarity { color: var(--accent); }
-.tile .placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 100%;
-  color: var(--muted);
-  font-size: 0.75rem;
+  margin-top: 20px;
+  padding: 13px 16px;
+  background: var(--text);
+  color: #0b0c0b;
+  border-radius: 6px;
+  font-weight: 700;
   text-align: center;
-  padding: 6px;
+  text-decoration: none;
 }
-footer {
-  margin-top: 40px;
-  color: var(--muted);
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
+.join:hover { background: #fff; }
+#side .count { margin: 10px 0 14px; color: var(--dim); font-size: 14px; text-align: center; }
+#side nav a { display: block; padding: 7px 0; color: var(--dim); text-decoration: none; }
+#side nav a:hover { color: var(--text); }
+
+section { margin-top: 60px; scroll-margin-top: 32px; }
+h1 { margin: 0 0 14px; font-size: 34px; line-height: 1.2; letter-spacing: -.02em; text-wrap: balance; }
+h2 { margin: 0 0 14px; font-size: 21px; line-height: 1.3; letter-spacing: -.01em; }
+p { margin: 0 0 12px; max-width: 62ch; }
+p:last-child { margin-bottom: 0; }
+.intro { font-size: 18px; }
+.dim { color: var(--dim); font-size: 14px; }
+
+#event {
+  display: none;
+  grid-template-columns: minmax(0, 1fr) 250px;
+  margin-top: 84px;
+  background: #d9ae63;
+  color: #17120a;
+  border-radius: 8px;
+  overflow: hidden;
 }
-@media (max-width: 640px) {
-  .grid { grid-template-columns: repeat(3, 1fr); }
-  .logo { width: 140px; }
-  h1 { font-size: 2.1rem; }
-  .wrap { padding: 32px 16px 48px; }
+#event.show { display: grid; }
+#event > div:first-child { padding: 28px 26px 28px 28px; align-self: center; }
+.wardens { position: relative; min-height: 180px; }
+.wardens img { position: absolute; bottom: 0; height: 200px; width: auto; object-fit: contain; }
+#event h2 { margin-bottom: 4px; font-size: 28px; }
+#event .time { font-weight: 500; }
+#event .nav { display: flex; gap: 8px; margin-top: 12px; }
+#event .nav button {
+  background: rgba(23,18,10,0.15);
+  border: 0;
+  border-radius: 4px;
+  padding: 6px 12px;
+  font: 500 13px Onest, system-ui, sans-serif;
+  cursor: pointer;
+  color: #17120a;
 }
+#event .nav button:hover { background: rgba(23,18,10,0.25); }
+
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th { padding: 0 0 8px; color: var(--dim); font-size: 14px; font-weight: 400; text-align: left; }
+td { padding: 11px 0; border-top: 1px solid var(--line); }
+td + td, th + th { padding-left: 16px; }
+.r { text-align: right; white-space: nowrap; }
+.no { width: 24px; color: var(--dim); }
+.name { font-weight: 500; overflow-wrap: anywhere; }
+td.pic { width: 44px; padding: 9px 0; }
+.pic img { display: block; width: 44px; height: 44px; padding: 6px; object-fit: contain; background: var(--raised); border-radius: 6px; }
+.pic { height: 62px; }
+.gp.a { color: #ffe94d; }
+.gp.c { color: #3ddc84; }
+.ranks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 24px 0 18px; }
+.ranks dt { color: var(--dim); font-size: 14px; }
+.ranks dd { margin: 0; font-size: 20px; font-weight: 700; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 20px; margin-bottom: 14px; }
+.top h2 { margin: 0; }
+label { display: inline-flex; align-items: center; gap: 9px; min-height: 40px; color: var(--dim); font-size: 14px; cursor: pointer; }
+input { width: 17px; height: 17px; margin: 0; accent-color: var(--text); }
+.capes { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin: 0 0 18px; padding: 0; list-style: none; }
+.capes li { text-align: center; font-size: 14px; }
+.capes img { display: block; width: 100%; height: 130px; margin-bottom: 10px; object-fit: contain; }
+#best { position: relative; display: flex; align-items: center; min-height: 230px; margin-bottom: 26px; padding: 24px 28px; background: var(--raised); border-radius: 8px; overflow: hidden; }
+#best:empty { display: none; }
+#best .item { width: 150px; height: 170px; object-fit: contain; margin-right: 28px; }
+#best .mob { position: absolute; right: 18px; bottom: 14px; width: 250px; height: 200px; object-fit: contain; object-position: right bottom; }
+#best div { position: relative; max-width: 215px; }
+#best strong { display: block; margin: 2px 0 4px; font-size: 26px; line-height: 1.15; letter-spacing: -.01em; }
+#best .gp { font-size: 20px; font-weight: 700; }
+.from { display: flex; align-items: center; gap: 11px; }
+.from img { width: 40px; height: 40px; object-fit: contain; }
+.xp { width: 150px; }
+.xp i { display: block; height: 7px; margin-top: 5px; background: var(--raised); border-radius: 2px; overflow: hidden; }
+.xp b { display: block; height: 100%; background: #3ddc84; }
+#party { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 44px; margin: 0 0 22px; background: none; border: 1px solid #45483f; border-radius: 6px; color: var(--text); font: 500 15px Onest, "Segoe UI", sans-serif; cursor: pointer; }
+#party:hover { background: var(--raised); }
+#party img, #floor img { image-rendering: pixelated; }
+#floor { position: fixed; inset: 0; z-index: 5; overflow: hidden; pointer-events: none; }
+#floor button { position: absolute; top: 0; left: 0; padding: 6px; background: none; border: 0; cursor: pointer; pointer-events: auto; }
+#floor img { display: block; width: 46px; height: 42px; object-fit: contain; }
+#chat { position: fixed; left: 50%; bottom: 74px; z-index: 6; transform: translateX(-50%); max-width: 92vw; padding: 9px 16px; background: var(--text); color: #0b0c0b; border-radius: 6px; font-weight: 500; }
+#chat:empty { display: none; }
+.click { position: fixed; z-index: 9; width: 18px; height: 18px; margin: -9px; pointer-events: none; animation: click .36s steps(4) forwards; }
+@keyframes click { to { transform: scale(.25); } }
+footer { margin-top: 72px; padding-top: 18px; border-top: 1px solid var(--line); }
+
+@media (max-width: 760px) {
+  #page { display: block; padding: 20px 18px 32px; }
+  #side { position: static; display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 0 18px; align-items: end; margin-bottom: 30px; }
+  .join { margin: 0; }
+  #side .count { margin: 8px 0 0; }
+  #side nav { display: none; }
+  h1 { font-size: 28px; }
+  .intro { font-size: 17px; }
+  section { margin-top: 48px; }
+  #event { margin-top: 28px; grid-template-columns: minmax(0, 1fr); }
+  #event > div:first-child { padding: 20px; }
+  .wardens { height: 160px; margin-top: 8px; }
+  .m-hide { display: none; }
+  #best { min-height: 0; padding: 18px; }
+  #best .item { width: 92px; height: 120px; margin-right: 18px; }
+  #best .mob { width: 120px; height: 90px; right: 8px; bottom: 8px; opacity: .45; }
+  #best strong { font-size: 21px; }
+  .capes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 12px; }
+  .capes img { height: 110px; }
+  #party { margin: 12px 0 0; }
+  .ranks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  td + td, th + th { padding-left: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } canvas#geo { display: none; } }
 </style>
 </head>
 <body>
 <canvas id="geo"></canvas>
-<div class="wrap">
-  <img class="logo" src="logo.png" alt="Sixth Degree">
-  <h1>Sixth Degree</h1>
-  <p class="tagline">UK/EU adult gaming · British OSRS clan</p>
-  <a class="invite" href="https://discord.gg/6degree" target="_blank" rel="noopener">Join Discord</a>
-
-  <div class="board">
-    <h2>Clan Points</h2>
-    <table>
-      <thead>
-        <tr><th>#</th><th>Name</th><th>Points</th><th>Loot</th></tr>
-      </thead>
-      <tbody id="rows">
-        <tr><td colspan="4" class="status">Loading…</td></tr>
-      </tbody>
-    </table>
+<div id="page">
+<header id="side">
+  <img id="logo" src="https://6degree.uk/logo.png" alt="Sixth Degree">
+  <div>
+    <a class="join" href="https://discord.gg/6degree">Join the Discord</a>
+    <p class="count"><span data-online>—</span>, <span data-members>—</span></p>
+    <button type="button" id="party"><img src="https://oldschool.runescape.wiki/images/Blue_partyhat.png" alt="" width="28" height="23"> <span>Drop party</span></button>
   </div>
+  <nav>
+    <a href="#points">Clan points</a>
+    <a href="#drops">Drops</a>
+    <a href="#badges">Cape badges</a>
+    <a href="#rules">Rules</a>
+  </nav>
+</header>
+<main>
+  <h1>Casual Gaming Group [Banter Required]</h1>
+  <p class="intro">UK/EU adult gaming. We play Old School RuneScape and WarDogs, and we run our own WarDogs server.</p>
+  <p>Accept the rules when you join, then pick your games in #roles. If you get stuck, press the button in #support and staff will sort you out.</p>
 
-  <div class="board">
-    <h2>Recent Drops & Achievements</h2>
-    <div class="grid" id="drops">
-      <div class="status" style="grid-column: 1 / -1;">Loading…</div>
+  <section id="event">
+    <div>
+      <h2 id="ev-title">Event</h2>
+      <p class="time" id="ev-time"></p>
+      <p id="ev-desc"></p>
+      <p class="time" id="ev-until"></p>
+      <div class="nav" id="ev-nav"></div>
     </div>
-  </div>
+    <div class="wardens" id="wardens"></div>
+  </section>
 
-  <footer>Points from tenure, events and boss KC · Loot is everything the plugin has tracked</footer>
+  <section>
+    <h2>News</h2>
+    <p>A lot of channels have been removed along with roles. Boss Lady and the RS and WD sides of the Discord are being revamped over the Christmas break. VCs and the main chat are still there.</p>
+    <p class="dim">24 December 2026</p>
+  </section>
+
+  <section id="points">
+    <h2>Clan points</h2>
+    <table>
+      <thead><tr><th class="no">#</th><th>Name</th><th class="m-hide">Next rank</th><th class="r">Points</th><th class="r">Loot</th></tr></thead>
+      <tbody id="board"></tbody>
+    </table>
+    <dl class="ranks">
+      <div><dt>Clan Member</dt><dd>0</dd></div>
+      <div><dt>Active</dt><dd>250</dd></div>
+      <div><dt>Regular</dt><dd>1,000</dd></div>
+      <div><dt>Veteran</dt><dd>2,500</dd></div>
+    </dl>
+    <p>1 point a day since 29 October 2026, 25 for an event, and boss KC counts if you run the RuneLite plugin. Guests don't earn any. Type /points in Discord to check yours.</p>
+  </section>
+
+  <section id="drops">
+    <div class="top">
+      <h2>Latest drops</h2>
+      <label><input type="checkbox" id="junk"> Hide anything under 100K</label>
+    </div>
+    <div id="best"></div>
+    <table>
+      <thead><tr><th></th><th>Item</th><th class="m-hide">From</th><th class="r">Value</th><th class="r">When</th></tr></thead>
+      <tbody id="loot"></tbody>
+    </table>
+    <p class="dim" id="updated"></p>
+  </section>
+
+  <section id="badges">
+    <h2>Cape badges</h2>
+    <ul class="capes" id="capes"></ul>
+    <p>Got one? Press its button in #ranks and upload a screenshot within 3 minutes. Staff check it, then you get the role.</p>
+  </section>
+
+  <section id="rules">
+    <h2>Rules</h2>
+    <p>Use common sense. Banter stops when somebody asks it to stop. No hate speech, no scamming clanmates, no doxxing, and keep NSFW in the NSFW channel. If you've got a problem with staff, take it up with them in private.</p>
+    <p>Full list is in #rules.</p>
+  </section>
+  <footer class="dim">Not affiliated with Jagex. RuneScape pictures are from the <a href="https://oldschool.runescape.wiki/">OSRS Wiki</a>.</footer>
+</main>
 </div>
+<div id="floor"></div>
+<div id="chat" role="status"></div>
 <script>
-const LEADERBOARD_API = "https://api.6degree.uk/public/points-leaderboard?limit=10";
-const DROPS_API = "https://api.6degree.uk/public/recent-drops?limit=10";
-const tbody = document.getElementById("rows");
-const dropsEl = document.getElementById("drops");
+var API = 'https://api.6degree.uk/public/';
+var WIKI = 'https://oldschool.runescape.wiki/images/';
+var board = [], drops = [], events = [], eventIndex = 0;
 
-function tierClass(tier) {
-  return tier ? "tier " + tier : "tier";
+function el(tag, cls, text) {
+  var e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
 }
-
-function escapeHtml(s) {
-  const div = document.createElement("div");
-  div.textContent = String(s);
-  return div.innerHTML;
-}
-
-function formatGp(v) {
+function gp(v) {
   v = Number(v) || 0;
-  if (v < 1000) return v.toLocaleString() + " gp";
-  if (v < 1000000) return (v / 1000).toFixed(1).replace(/\.0$/, "") + "K";
-  if (v < 1000000000) return (v / 1000000).toFixed(2).replace(/\.0+$/, "").replace(/\.$/, "") + "M";
-  return (v / 1000000000).toFixed(2).replace(/\.0+$/, "").replace(/\.$/, "") + "B";
+  if (v <= 0) return el('span', 'dim', '-');
+  if (v < 1e5) return el('span', 'gp a', v.toLocaleString('en-GB'));
+  if (v < 1e7) return el('span', 'gp b', Math.floor(v / 1e3) + 'K');
+  return el('span', 'gp c', Math.floor(v / 1e6) + 'M');
 }
-
-function renderLeaderboard(rows) {
-  if (!rows || !rows.length) {
-    tbody.innerHTML = '<tr><td colspan="4" class="status">No points yet.</td></tr>';
-    return;
-  }
-  tbody.innerHTML = rows.map(function(r) {
-    const name = escapeHtml(r.name);
-    const tier = r.tier ? '<span class="' + tierClass(r.tier) + '">' + escapeHtml(r.tier) + '</span>' : '';
-    const loot = r.loot_gp > 0 ? formatGp(r.loot_gp) : '—';
-    return '<tr><td>' + r.rank + '</td><td class="name">' + name + tier + '</td><td>' + Number(r.points).toLocaleString() + '</td><td class="loot-col">' + loot + '</td></tr>';
-  }).join("");
+function ago(t) {
+  var mins = Math.max(0, Math.round((Date.now() / 1000 - t) / 60));
+  if (mins < 60) return mins + ' min ago';
+  if (mins < 48 * 60) return Math.round(mins / 60) + 'h ago';
+  return Math.round(mins / 1440) + ' days ago';
 }
-
-function renderDrops(rows) {
-  if (!rows || !rows.length) {
-    dropsEl.innerHTML = '<div class="status" style="grid-column: 1 / -1;">No recent drops yet.</div>';
-    return;
-  }
-  dropsEl.innerHTML = rows.map(function(d) {
-    const type = escapeHtml(d.type || "");
-    const summary = escapeHtml(d.summary || "");
-    const rsn = escapeHtml(d.rsn || "");
-    const rarity = d.rarity ? escapeHtml(d.rarity) : "";
-    const value = d.value_gp > 0 ? formatGp(d.value_gp) : "";
-    const img = d.screenshot
-      ? '<img src="' + escapeHtml(d.screenshot) + '" alt="">'
-      : '<div class="placeholder">' + type + '</div>';
-    const meta = '<div class="meta"><div class="who">' + rsn + '</div><div>' + summary + (value ? ' · ' + value : '') + '</div>' + (rarity ? '<div class="rarity">' + rarity + '</div>' : '') + '</div>';
-    return '<div class="tile">' + img + meta + '</div>';
-  }).join("");
-}
-
-async function loadLeaderboard() {
-  try {
-    const res = await fetch(LEADERBOARD_API);
-    if (!res.ok) throw new Error(res.status);
-    const data = await res.json();
-    renderLeaderboard(data.leaderboard || []);
-  } catch (e) {
-    tbody.innerHTML = '<tr><td colspan="4" class="status">Leaderboard unavailable.</td></tr>';
-  }
-}
-
-async function loadDrops() {
-  try {
-    const res = await fetch(DROPS_API);
-    if (!res.ok) throw new Error(res.status);
-    const data = await res.json();
-    renderDrops(data.drops || []);
-  } catch (e) {
-    dropsEl.innerHTML = '<div class="status" style="grid-column: 1 / -1;">Drops unavailable.</div>';
-  }
-}
-
-loadLeaderboard();
-loadDrops();
-
-// Geometric background that follows the mouse
-(function() {
-  const c = document.getElementById('geo');
-  const ctx = c.getContext('2d');
-  let w = 0, h = 0, mx = 0.5, my = 0.5, tx = 0.5, ty = 0.5;
-
-  function resize() {
-    w = c.width = window.innerWidth;
-    h = c.height = window.innerHeight;
-  }
-  window.addEventListener('resize', resize);
-  resize();
-
-  window.addEventListener('mousemove', function(e) {
-    tx = e.clientX / w;
-    ty = e.clientY / h;
+function row(cells) {
+  var tr = el('tr');
+  cells.forEach(function (c) {
+    var td = el('td', c[0]);
+    td.append(c[1]);
+    tr.append(td);
   });
+  return tr;
+}
+function pic(files, width, cls) {
+  var img = el('img', cls);
+  img.alt = '';
+  var urls = files.map(function (f) {
+    f = encodeURIComponent(f.trim().replace(/ /g, '_') + '.png');
+    return WIKI + (width ? 'thumb/' + f + '/' + width + 'px-' + f : f);
+  });
+  img.onerror = function () { urls.length ? img.src = urls.shift() : img.remove(); };
+  img.onerror();
+  return img;
+}
+function sentence(name) { return name.charAt(0) + name.slice(1).toLowerCase(); }
+function icon(name) {
+  name = String(name || '');
+  return pic([name, sentence(name), name + ' 5'], 0);
+}
+function nextRank(points) {
+  var steps = [[0, ''], [250, 'Active'], [1000, 'Regular'], [2500, 'Veteran']];
+  var box = el('div', 'xp dim');
+  for (var i = 1; i < steps.length; i++) {
+    if (points < steps[i][0]) {
+      box.textContent = (steps[i][0] - points).toLocaleString('en-GB') + ' to ' + steps[i][1];
+      var bar = el('i'), fill = el('b');
+      fill.style.width = (points - steps[i - 1][0]) / (steps[i][0] - steps[i - 1][0]) * 100 + '%';
+      bar.append(fill);
+      box.append(bar);
+      return box;
+    }
+  }
+  box.textContent = 'Veteran, top rank';
+  return box;
+}
+function showBest() {
+  var best = drops.reduce(function (a, b) { return a && a.value_gp >= b.value_gp ? a : b; }, null);
+  var box = document.getElementById('best');
+  box.replaceChildren();
+  if (!best || !(best.value_gp > 0)) return;
+  var name = String(best.summary || ''), from = String(best.source || '');
+  var text = el('div');
+  text.append(el('span', 'dim', 'Best of the latest drops'), el('strong', '', name), gp(best.value_gp), el('br'),
+    el('span', 'dim', best.rsn + (from ? ', from ' + from : '')));
+  if (from) box.append(pic([from, sentence(from)], 400, 'mob'));
+  box.append(pic([name + ' detail', sentence(name) + ' detail'], 300, 'item'), text);
+}
+function showBoard() {
+  var rows = board.map(function (p, i) {
+    var names = String(p.name).split(' · ');
+    var who = el('span');
+    who.append(el('span', 'name', names[0]));
+    if (names.length > 1) who.append(' ', el('span', 'dim', '(' + names.slice(1).join(', ') + ')'));
+    return row([
+      ['no', String(i + 1)],
+      ['', who],
+      ['m-hide', nextRank(Number(p.points) || 0)],
+      ['r', Number(p.points || 0).toLocaleString('en-GB')],
+      ['r', gp(p.loot_gp)]
+    ]);
+  });
+  document.getElementById('board').replaceChildren.apply(document.getElementById('board'), rows);
+}
+function showDrops() {
+  var hide = document.getElementById('junk').checked;
+  var seen = {};
+  var rows = [];
+  drops.forEach(function (d) {
+    var key = [d.rsn, d.summary, d.value_gp, d.occurred_at].join('|');
+    if (seen[key] || (hide && !(d.value_gp >= 1e5))) return;
+    seen[key] = true;
+    var item = el('span');
+    var time = el('span', 'dim', ago(d.occurred_at));
+    time.title = new Date(d.occurred_at * 1000).toLocaleString('en-GB');
+    item.append(el('span', 'name', d.summary || d.type || ''), el('br'), el('span', 'dim', d.rsn || ''));
+    if (/^https:/.test(d.screenshot || '')) {
+      var shot = el('a', '', 'screenshot');
+      shot.href = d.screenshot;
+      item.append(' ', shot);
+    }
+    var source = el('span', 'from');
+    var from = String(d.source || '');
+    if (from) source.append(pic([from, sentence(from)], 120), from);
+    rows.push(row([
+      ['pic', icon(d.summary)],
+      ['', item],
+      ['m-hide', source],
+      ['r', gp(d.value_gp)],
+      ['r', time]
+    ]));
+  });
+  if (!rows.length) {
+    var none = row([['', 'Nothing over 100K lately.']]);
+    none.firstChild.colSpan = 5;
+    rows.push(none);
+  }
+  document.getElementById('loot').replaceChildren.apply(document.getElementById('loot'), rows);
+}
+function formatEventTime(ev) {
+  var start = new Date(ev.start_time * 1000);
+  var opts = { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/London' };
+  var text = start.toLocaleString('en-GB', opts) + ' UK';
+  if (ev.end_time) {
+    var end = new Date(ev.end_time * 1000);
+    text += ' – ' + end.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/London' });
+  }
+  return text;
+}
+function showEvent() {
+  var box = document.getElementById('event');
+  if (!events.length) { box.classList.remove('show'); return; }
+  var ev = events[eventIndex % events.length];
+  document.getElementById('ev-title').textContent = ev.title || 'Event';
+  document.getElementById('ev-time').textContent = formatEventTime(ev);
+  document.getElementById('ev-desc').textContent = ev.description || '';
+  var until = document.getElementById('ev-until');
+  var now = Date.now() / 1000;
+  if (ev.status === 'live' || (ev.start_time <= now && (!ev.end_time || now <= ev.end_time))) {
+    until.textContent = 'On now';
+  } else {
+    var mins = Math.ceil((ev.start_time - now) / 60);
+    var h = Math.floor(mins / 60) % 24, d = Math.floor(mins / 1440);
+    until.textContent = 'Starts in ' + (d ? d + 'd ' : '') + (d || h ? h + 'h ' : '') + (mins % 60) + 'm';
+  }
+  var nav = document.getElementById('ev-nav');
+  nav.replaceChildren();
+  if (events.length > 1) {
+    var prev = el('button', '', '←');
+    var next = el('button', '', '→');
+    prev.onclick = function () { eventIndex = (eventIndex - 1 + events.length) % events.length; showEvent(); };
+    next.onclick = function () { eventIndex = (eventIndex + 1) % events.length; showEvent(); };
+    nav.append(prev, el('span', 'dim', (eventIndex + 1) + ' / ' + events.length), next);
+  }
+  var wardens = document.getElementById('wardens');
+  wardens.replaceChildren();
+  if (ev.image_url) {
+    var img = el('img');
+    img.src = ev.image_url;
+    img.style.cssText = 'position:absolute;right:8px;bottom:0;height:180px;width:auto;object-fit:contain;';
+    wardens.append(img);
+  }
+  box.classList.add('show');
+}
+function load(url, done) {
+  fetch(url).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d) done(d); }).catch(function () {});
+}
+[['Fire', 'Fire cape'], ['Infernal', 'Infernal cape'], ['Max', 'Max cape'], ['Quest', 'Quest point cape'],
+ ['Achievement', 'Achievement diary cape'], ['Music', 'Music cape']].forEach(function (c) {
+  var li = el('li');
+  li.append(pic([c[1] + ' detail'], 240), c[0]);
+  document.getElementById('capes').append(li);
+});
+var still = matchMedia('(prefers-reduced-motion: reduce)');
+var LOOT = ['Red partyhat', 'Yellow partyhat', 'Blue partyhat', 'Green partyhat', 'Purple partyhat', 'White partyhat',
+  'Santa hat', 'Christmas cracker', 'Twisted bow', 'Abyssal whip', 'Coins 10000', 'Lobster', 'Bones', 'Bones'];
+var bag = 0, partyOver;
+function say(text) { document.getElementById('chat').textContent = text; }
+document.getElementById('party').onclick = function () {
+  var floor = document.getElementById('floor');
+  floor.replaceChildren();
+  bag = 0;
+  say('Drop party! Click the items to pick them up.');
+  for (var i = 0; i < 36; i++) {
+    (function () {
+      var name = LOOT[Math.floor(Math.random() * LOOT.length)], label = name.replace(' 10000', '');
+      var b = el('button');
+      b.type = 'button';
+      b.tabIndex = -1;
+      b.setAttribute('aria-label', 'Take ' + label);
+      b.append(pic([name], 0));
+      var x = Math.random() * (innerWidth - 60), y = innerHeight - 64 - Math.random() * innerHeight * .45;
+      b.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+      floor.append(b);
+      if (!still.matches) b.animate([
+        { transform: 'translate(' + x + 'px,-70px)', easing: 'cubic-bezier(.5,0,.9,.6)' },
+        { transform: 'translate(' + x + 'px,' + y + 'px)', offset: .8, easing: 'ease-out' },
+        { transform: 'translate(' + x + 'px,' + (y - 16) + 'px)', offset: .9, easing: 'ease-in' },
+        { transform: 'translate(' + x + 'px,' + y + 'px)' }
+      ], { duration: 900, delay: Math.random() * 2200, fill: 'backwards' });
+      b.onclick = function () {
+        b.remove();
+        bag++;
+        say('You take the ' + label.toLowerCase() + '. ' + bag + (bag === 28 ? "/28, your inventory's full." : '/28'));
+        if (bag === 28) floor.replaceChildren();
+      };
+    })();
+  }
+  clearTimeout(partyOver);
+  partyOver = setTimeout(function () { floor.replaceChildren(); say(''); }, 20000);
+};
+document.addEventListener('pointerdown', function (e) {
+  if (still.matches || e.button) return;
+  var x = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  var hit = e.target.closest('a, button, label');
+  x.setAttribute('viewBox', '0 0 9 9');
+  x.setAttribute('class', 'click');
+  x.setAttribute('shape-rendering', 'crispEdges');
+  x.style.left = e.clientX + 'px';
+  x.style.top = e.clientY + 'px';
+  x.innerHTML = '<path stroke="' + (hit ? '#f00' : '#ff0') + '" stroke-width="2" d="M1 1l7 7M8 1L1 8"/>';
+  document.body.append(x);
+  setTimeout(function () { x.remove(); }, 380);
+});
+document.getElementById('junk').onchange = showDrops;
+showBoard();
+showDrops();
+load(API + 'points-leaderboard?limit=10', function (d) {
+  if (d.leaderboard) { board = d.leaderboard; showBoard(); }
+});
+load(API + 'recent-drops?limit=10', function (d) {
+  if (!d.drops) return;
+  drops = d.drops;
+  document.getElementById('updated').hidden = true;
+  showDrops();
+  showBest();
+});
+load(API + 'events', function (d) {
+  if (d.events && d.events.length) { events = d.events; showEvent(); }
+});
+load('https://discord.com/api/v9/invites/6degree?with_counts=true', function (d) {
+  if (!d.approximate_member_count) return;
+  document.querySelectorAll('[data-online]').forEach(function (e) { e.textContent = d.approximate_presence_count + ' online'; });
+  document.querySelector('[data-members]').textContent = d.approximate_member_count + ' members';
+});
+setInterval(function () { if (events.length) showEvent(); }, 30000);
 
+// Geometric background with slow spin
+(function () {
+  var c = document.getElementById('geo');
+  if (!c || still.matches) return;
+  var ctx = c.getContext('2d');
+  var w = 0, h = 0, mx = 0.5, my = 0.5, tx = 0.5, ty = 0.5, spin = 0;
+  function resize() { w = c.width = innerWidth; h = c.height = innerHeight; }
+  addEventListener('resize', resize);
+  resize();
+  addEventListener('mousemove', function (e) { tx = e.clientX / w; ty = e.clientY / h; });
   function draw() {
     mx += (tx - mx) * 0.04;
     my += (ty - my) * 0.04;
+    spin += 0.0004;
     ctx.clearRect(0, 0, w, h);
-
-    const cx = w * mx;
-    const cy = h * my;
-    const t = Date.now() * 0.0003;
-
-    // Concentric rings
-    for (let i = 1; i <= 6; i++) {
-      const r = 80 + i * 70 + Math.sin(t + i) * 8;
+    var cx = w * mx, cy = h * my, t = Date.now() * 0.0003;
+    for (var i = 1; i <= 6; i++) {
+      var r = 80 + i * 70 + Math.sin(t + i) * 8;
       ctx.beginPath();
       ctx.arc(cx, cy, r, 0, Math.PI * 2);
       ctx.strokeStyle = 'rgba(232,184,109,' + (0.35 - i * 0.04) + ')';
       ctx.lineWidth = 1.4;
       ctx.stroke();
     }
-
-    // Radiating lines
-    const lines = 24;
-    for (let i = 0; i < lines; i++) {
-      const a = (i / lines) * Math.PI * 2 + t * 0.2;
-      const len = 420 + Math.sin(t * 2 + i) * 30;
+    var lines = 24;
+    for (var j = 0; j < lines; j++) {
+      var a = (j / lines) * Math.PI * 2 + spin;
+      var len = 420 + Math.sin(t * 2 + j) * 30;
       ctx.beginPath();
       ctx.moveTo(cx, cy);
       ctx.lineTo(cx + Math.cos(a) * len, cy + Math.sin(a) * len);
@@ -357,21 +552,17 @@ loadDrops();
       ctx.lineWidth = 1;
       ctx.stroke();
     }
-
-    // Inner triangle
-    const tri = 140;
+    var tri = 140;
     ctx.beginPath();
-    for (let i = 0; i < 3; i++) {
-      const a = (i / 3) * Math.PI * 2 - Math.PI / 2 + t * 0.15;
-      const x = cx + Math.cos(a) * tri;
-      const y = cy + Math.sin(a) * tri;
-      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    for (var k = 0; k < 3; k++) {
+      var ang = (k / 3) * Math.PI * 2 - Math.PI / 2 + spin * 0.6;
+      var x = cx + Math.cos(ang) * tri, y = cy + Math.sin(ang) * tri;
+      if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
     }
     ctx.closePath();
     ctx.strokeStyle = 'rgba(232,184,109,0.28)';
     ctx.lineWidth = 1.6;
     ctx.stroke();
-
     requestAnimationFrame(draw);
   }
   draw();
