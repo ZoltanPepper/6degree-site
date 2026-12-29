@@ -70,20 +70,29 @@ canvas#geo {
 #side .count { margin: 10px 0 14px; color: var(--dim); font-size: 14px; text-align: center; }
 #side nav a { display: block; padding: 7px 0; color: var(--dim); text-decoration: none; }
 #side nav a:hover { color: var(--text); }
-.finder {
+.eggs {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+  justify-content: center;
+}
+.eggs button, .eggs a {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-top: 18px;
-  padding: 8px 10px;
-  border: 1px solid var(--line);
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: none;
+  border: 1px solid transparent;
   border-radius: 6px;
-  color: var(--dim);
+  cursor: pointer;
   text-decoration: none;
-  font-size: 13px;
+  opacity: 0.55;
+  transition: opacity 0.15s ease, border-color 0.15s ease;
 }
-.finder:hover { color: var(--text); border-color: #45483f; }
-.finder img { display: block; width: 32px; height: 32px; object-fit: contain; }
+.eggs button:hover, .eggs a:hover { opacity: 1; border-color: #45483f; }
+.eggs img { display: block; width: 28px; height: 28px; object-fit: contain; image-rendering: pixelated; }
 
 section { margin-top: 60px; scroll-margin-top: 32px; }
 h1 { margin: 0 0 14px; font-size: 34px; line-height: 1.2; letter-spacing: -.02em; text-wrap: balance; }
@@ -154,9 +163,7 @@ input { width: 17px; height: 17px; margin: 0; accent-color: var(--text); }
 .xp { width: 150px; }
 .xp i { display: block; height: 7px; margin-top: 5px; background: var(--raised); border-radius: 2px; overflow: hidden; }
 .xp b { display: block; height: 100%; background: #3ddc84; }
-#party { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 44px; margin: 0 0 22px; background: none; border: 1px solid #45483f; border-radius: 6px; color: var(--text); font: 500 15px Onest, "Segoe UI", sans-serif; cursor: pointer; }
-#party:hover { background: var(--raised); }
-#party img, #floor img { image-rendering: pixelated; }
+#floor img { image-rendering: pixelated; }
 #floor { position: fixed; inset: 0; z-index: 5; overflow: hidden; pointer-events: none; }
 #floor button { position: absolute; top: 0; left: 0; padding: 6px; background: none; border: 0; cursor: pointer; pointer-events: auto; }
 #floor img { display: block; width: 46px; height: 42px; object-fit: contain; }
@@ -185,7 +192,6 @@ footer { margin-top: 72px; padding-top: 18px; border-top: 1px solid var(--line);
   #best strong { font-size: 21px; }
   .capes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 12px; }
   .capes img { height: 110px; }
-  #party { margin: 12px 0 0; }
   .ranks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   td + td, th + th { padding-left: 12px; }
 }
@@ -200,7 +206,6 @@ footer { margin-top: 72px; padding-top: 18px; border-top: 1px solid var(--line);
   <div>
     <a class="join" href="https://discord.gg/6degree">Join the Discord</a>
     <p class="count"><span data-online>—</span>, <span data-members>—</span></p>
-    <button type="button" id="party"><img src="https://oldschool.runescape.wiki/images/Blue_partyhat.png" alt="" width="28" height="23"> <span>Drop party</span></button>
   </div>
   <nav>
     <a href="#points">Clan points</a>
@@ -208,10 +213,12 @@ footer { margin-top: 72px; padding-top: 18px; border-top: 1px solid var(--line);
     <a href="#badges">Cape badges</a>
     <a href="#rules">Rules</a>
   </nav>
-  <a class="finder" href="https://osrsclanfinder.com/clans/sixth-degree" rel="nofollow" target="_blank">
-    <img src="clanfinder-icon.png" alt="Find our clan on OSRS Clan Finder" width="48" height="48">
-    <span>OSRS Clan Finder</span>
-  </a>
+  <div class="eggs">
+    <button type="button" id="party" title="Drop party"><img src="https://oldschool.runescape.wiki/images/Blue_partyhat.png" alt="" width="28" height="23"></button>
+    <a class="finder" href="https://osrsclanfinder.com/clans/sixth-degree" rel="nofollow" target="_blank" title="OSRS Clan Finder">
+      <img src="clanfinder-icon.png" alt="" width="28" height="28">
+    </a>
+  </div>
 </header>
 <main>
   <h1>Casual Gaming Group [Banter Required]</h1>
@@ -274,7 +281,7 @@ footer { margin-top: 72px; padding-top: 18px; border-top: 1px solid var(--line);
     <p>Use common sense. Banter stops when somebody asks it to stop. No hate speech, no scamming clanmates, no doxxing, and keep NSFW in the NSFW channel. If you've got a problem with staff, take it up with them in private.</p>
     <p>Full list is in #rules.</p>
   </section>
-  <footer class="dim">Not affiliated with Jagex. RuneScape pictures are from the <a href="https://oldschool.runescape.wiki/">OSRS Wiki</a>. Find us on <a href="https://osrsclanfinder.com/clans/sixth-degree" rel="nofollow" target="_blank">OSRS Clan Finder</a>.</footer>
+  <footer class="dim">Not affiliated with Jagex. RuneScape pictures are from the <a href="https://oldschool.runescape.wiki/">OSRS Wiki</a>. </footer>
 </main>
 </div>
 <div id="floor"></div>
