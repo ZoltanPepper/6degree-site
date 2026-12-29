@@ -444,10 +444,35 @@ function showEvent() {
   }
   var wardens = document.getElementById('wardens');
   wardens.replaceChildren();
-  if (ev.image_url) {
+  var src = ev.image_url;
+  var fit = 'cover';
+  if (!src) {
+    var m = String(ev.title || '').match(/(?:boss|skill) of the week\s*[\u2014\-–:]\s*(.+)/i);
+    if (m) {
+      var name = m[1].trim();
+      var isSkill = /skill of the week/i.test(ev.title);
+      // Try the main wiki file, then a few common variants
+      var candidates = isSkill
+        ? [name, name + ' icon', name + ' training icon']
+        : [name, name + ' model', name + ' (Christmas)'];
+      src = candidates;
+      fit = isSkill ? 'contain' : 'cover';
+    }
+  }
+  if (src) {
     var img = el('img');
-    img.src = ev.image_url;
-    img.style.cssText = 'display:block;width:100%;height:100%;object-fit:cover;object-position:center;';
+    if (Array.isArray(src)) {
+      var urls = src.map(function (f) {
+        f = encodeURIComponent(f.trim().replace(/ /g, '_') + '.png');
+        return WIKI + f;
+      });
+      img.onerror = function () { urls.length ? img.src = urls.shift() : img.remove(); };
+      img.src = urls.shift();
+    } else {
+      img.src = src;
+    }
+    img.alt = '';
+    img.style.cssText = 'display:block;width:100%;height:100%;object-fit:' + fit + ';object-position:center;padding:' + (fit === 'contain' ? '24px' : '0') + ';';
     wardens.append(img);
   }
   box.classList.add('show');
