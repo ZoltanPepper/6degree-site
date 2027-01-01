@@ -141,7 +141,7 @@ td.pic { width: 44px; padding: 9px 0; }
 .pic { height: 62px; }
 .gp.a { color: #ffe94d; }
 .gp.c { color: #3ddc84; }
-.ranks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 24px 0 18px; }
+.ranks { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin: 24px 0 18px; }
 .ranks dt { color: var(--dim); font-size: 14px; }
 .ranks dd { margin: 0; font-size: 20px; font-weight: 700; }
 .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 20px; margin-bottom: 14px; }
@@ -249,12 +249,18 @@ footer { margin-top: 72px; padding-top: 18px; border-top: 1px solid var(--line);
       <tbody id="board"></tbody>
     </table>
     <dl class="ranks">
-      <div><dt>Clan Member</dt><dd>0</dd></div>
-      <div><dt>Active</dt><dd>250</dd></div>
-      <div><dt>Regular</dt><dd>1,000</dd></div>
-      <div><dt>Veteran</dt><dd>2,500</dd></div>
+      <div><dt>Opal</dt><dd>0</dd></div>
+      <div><dt>Jade</dt><dd>250</dd></div>
+      <div><dt>Red Topaz</dt><dd>750</dd></div>
+      <div><dt>Sapphire</dt><dd>2,000</dd></div>
+      <div><dt>Emerald</dt><dd>5,000</dd></div>
+      <div><dt>Ruby</dt><dd>10,000</dd></div>
+      <div><dt>Diamond</dt><dd>25,000</dd></div>
+      <div><dt>Dragonstone</dt><dd>50,000</dd></div>
+      <div><dt>Onyx</dt><dd>75,000</dd></div>
+      <div><dt>Zenyte</dt><dd>100,000</dd></div>
     </dl>
-    <p>1 point a day since 29 October 2026, 25 for an event, and boss KC counts if you run the RuneLite plugin. Guests don't earn any. Type /points in Discord to check yours.</p>
+    <p>Same names as the in-game clan ranks. 1 point a day since 29 October 2026, 25 for an event, and boss KC counts if you run the RuneLite plugin. Guests don't earn any. Type /points in Discord to check yours.</p>
   </section>
 
   <section id="drops">
@@ -336,7 +342,7 @@ function icon(name) {
   return pic([name, sentence(name), name + ' 5'], 0);
 }
 function nextRank(points) {
-  var steps = [[0, ''], [250, 'Active'], [1000, 'Regular'], [2500, 'Veteran']];
+  var steps = [[0, 'Opal'], [250, 'Jade'], [750, 'Red Topaz'], [2000, 'Sapphire'], [5000, 'Emerald'], [10000, 'Ruby'], [25000, 'Diamond'], [50000, 'Dragonstone'], [75000, 'Onyx'], [100000, 'Zenyte']];
   var box = el('div', 'xp dim');
   for (var i = 1; i < steps.length; i++) {
     if (points < steps[i][0]) {
@@ -348,7 +354,7 @@ function nextRank(points) {
       return box;
     }
   }
-  box.textContent = 'Veteran, top rank';
+  box.textContent = 'Zenyte, top rank';
   return box;
 }
 function showBest() {
